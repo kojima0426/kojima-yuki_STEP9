@@ -13,6 +13,10 @@ Route::get('/mypage',[MyPageController::class, 'index'])->middleware('auth')->na
 
 Route::get('/products/create', [ProductController::class, 'create']) ->name('products.create');
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
+
+// 出品商品詳細画面を表示
+Route::get('/mypage/products/{product}', [ProductController::class, 'mypageShow'])
+    ->name('mypage.products.show');
 Route::get('/products', [ProductController::class, 'index']) ->name('products.index');
 
 Route::get('/products/{product}/purchase', [ProductController::class, 'purchase'])
@@ -46,3 +50,6 @@ Route::get('/products/create', [ProductController::class, 'create'])
 // 商品を登録
 Route::post('/products', [ProductController::class, 'store'])
     ->name('products.store');
+
+//出品商品の削除機能
+Route::delete('/mypage/products/{product}', [ProductController::class, 'destroy'])->name('mypage.products.destroy');

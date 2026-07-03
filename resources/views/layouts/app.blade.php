@@ -16,8 +16,8 @@
             <h2>Cytech EC</h2>
 
             <nav class="d-flex align-items-center gap-3">
-                <a href="/" class="text-decoration-none text-primary">Home</a>
-                <a href="#" class="text-decoration-none text-primary">マイページ</a>
+                <a href="{{ route('products.index') }}" class="text-decoration-none text-primary">Home</a>
+                <a href="{{ route('mypage') }}" class="text-decoration-none text-primary">マイページ</a>
                 <span>@auth
                  <span>ログインユーザー：{{ Auth::user()->name }}</span>
                 @endauth</span>
@@ -35,8 +35,8 @@
     <footer class="border-top text-center py-4 mt-5">
         <a href="#" class="btn btn-primary btn-sm mb-2">お問い合わせ</a>
         <div>
-            <a href="/" class="me-2 text-primary">Home</a>
-            <a href="#" class=text-primary>マイページ</a>
+            <a href="{{ route('products.index') }}" class="me-2 text-primary">Home</a>
+            <a href="{{ route('mypage') }}" class=text-primary>マイページ</a>
         </div>
         <p class="mt-3 mb-0">&copy; 2024 Company, Inc</p>
     </footer>

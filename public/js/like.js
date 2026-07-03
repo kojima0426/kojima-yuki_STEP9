@@ -18,13 +18,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             })
                 .then(response => {
-    return response.json();
-})
+                 return response.json();
+            })
                 .then(data => {
                     document.getElementById('like-count').textContent = data.likes_count;
 
                     heartIcon.style.color = method === 'POST' ? 'red' : 'black';
                 });
-        });
-    }
+            });
+        }
 });

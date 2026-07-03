@@ -82,5 +82,20 @@ public function show($id)
 
     // 商品一覧画面へ戻る
     return redirect()->route('products.index');
+
+
+    }
+
+    // 出品商品詳細画面を表示
+    public function mypageShow(Product $product)
+    {
+    return view('mypage.show', compact('product'));
+    }
+
+    // 出品商品を削除
+    public function destroy(Product $product)
+    {
+        $product->delete();
+        return redirect()->route('mypage');
     }
 }
