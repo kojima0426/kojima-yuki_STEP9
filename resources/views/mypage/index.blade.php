@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <h2 >マイページ</h2>
-    <button class="btn btn-primary btn-sm">アカウント編集</button>
+    <a href="{{ route('mypage.users.edit') }}" class="btn btn-primary btn-sm">アカウント編集</a>
 
     <div class="row">
         <div class="col">

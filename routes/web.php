@@ -5,10 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\MyPageController;
 
+// 商品登録画面を表示
 Route::get('/', [ProductController::class, 'index']);
-// 商品登録画面を開く
 
-//マイページを開く
+//マイページを表示
 Route::get('/mypage',[MyPageController::class, 'index'])->middleware('auth')->name('mypage');
 
 Route::get('/products/create', [ProductController::class, 'create']) ->name('products.create');
@@ -17,6 +17,18 @@ Route::get('/products/{id}', [ProductController::class, 'show'])->name('products
 // 出品商品詳細画面を表示
 Route::get('/mypage/products/{product}', [ProductController::class, 'mypageShow'])
     ->name('mypage.products.show');
+
+// 出品編集画面を表示
+Route::get('/mypage/products/{product}/edit', [ProductController::class, 'edit'])
+    ->name('mypage.products.edit');
+
+//アカウント編集画面を表示
+Route::get('/mypage/users/account', [MyPageController::class, 'accountEdit'])
+    ->name('mypage.users.edit');
+
+//アカウント編集を更新
+Route::put('/mypage/account', [MyPageController::class, 'update'])->name('mypage.account.update');
+
 Route::get('/products', [ProductController::class, 'index']) ->name('products.index');
 
 Route::get('/products/{product}/purchase', [ProductController::class, 'purchase'])
@@ -53,3 +65,5 @@ Route::post('/products', [ProductController::class, 'store'])
 
 //出品商品の削除機能
 Route::delete('/mypage/products/{product}', [ProductController::class, 'destroy'])->name('mypage.products.destroy');
+//出品商品編集更新
+Route::put('/mypage/products/{product}', [ProductController::class, 'update'])->name('mypage.products.update');

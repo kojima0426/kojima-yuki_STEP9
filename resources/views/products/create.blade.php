@@ -33,7 +33,9 @@
       <input type="file" name="img_path" id="img_path" class="form-control">
     </div>
 
-    <button class="btn btn-secondary">戻る</button>
+    <a href="{{ route('mypage') }}" class="btn btn-secondary">
+    戻る
+  </a>
     <button class="btn btn-primary">登録</button>
 
 

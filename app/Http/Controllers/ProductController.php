@@ -82,8 +82,6 @@ public function show($id)
 
     // 商品一覧画面へ戻る
     return redirect()->route('products.index');
-
-
     }
 
     // 出品商品詳細画面を表示
@@ -98,4 +96,36 @@ public function show($id)
         $product->delete();
         return redirect()->route('mypage');
     }
+
+    //出品商品編集画面を表示
+    public function edit(Product $product)
+    {
+    return view('mypage.edit', compact('product'));
+    }
+
+    // 出品商品を更新
+    public function update(Request $request, Product $product)
+    {
+        $request->validate([
+        'product_name'=> 'required',
+        'price' => 'required|integer',
+        'description' => 'required|max:255',
+        'stock' => 'required|integer',
+        'img_path' => 'image',
+        ]);
+
+
+        $product->update([
+        'product_name' => $request->product_name,
+        'price' => $request->price,
+        'description' => $request->description,
+        'stock' => $request->stock,
+        ]);
+
+        if ($request->hasFile('img_path')) {
+            $path = $request->file('img_path')->store('products', 'public');
+        }
+         return redirect()->route('mypage');
+    }
+
 }

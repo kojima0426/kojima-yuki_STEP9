@@ -10,7 +10,7 @@
     <p>金額：{{ $product->price }}</p>
   </div>
     <div class="d-flex gap-2">
-    <a href="{{ route('products.purchase', $product) }}" class="btn btn-primary btn-sm">
+    <a href="{{ route('mypage.products.edit', $product) }}" class="btn btn-primary btn-sm">
         編集
     </a>
 
