@@ -3,6 +3,11 @@
 @section('content')
 
 <h1 style="font-size: 30px;"class="h3 mb-4">商品一覧</h1>
+@if (session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
 
 <table class="table table-bordered table-hover align-middle">
     <tr>

@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\MyPageController;
+use App\Http\Controllers\ContactController;
 
 // 商品登録画面を表示
 Route::get('/', [ProductController::class, 'index']);
@@ -28,6 +29,12 @@ Route::get('/mypage/users/account', [MyPageController::class, 'accountEdit'])
 
 //アカウント編集を更新
 Route::put('/mypage/account', [MyPageController::class, 'update'])->name('mypage.account.update');
+
+// お問い合わせ画面を表示
+Route::get('/contact', [ContactController::class, 'showForm'])->name('contact.form');
+
+//お問い合わせフォーム送信
+Route::post('/contact', [ContactController::class, 'sendForm'])->name('contact.send');
 
 Route::get('/products', [ProductController::class, 'index']) ->name('products.index');
 

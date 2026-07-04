@@ -33,7 +33,7 @@
     </main>
 
     <footer class="border-top text-center py-4 mt-5">
-        <a href="#" class="btn btn-primary btn-sm mb-2">お問い合わせ</a>
+        <a href="{{ route('contact.form') }}" class="btn btn-primary btn-sm mb-2">お問い合わせ</a>
         <div>
             <a href="{{ route('products.index') }}" class="me-2 text-primary">Home</a>
             <a href="{{ route('mypage') }}" class=text-primary>マイページ</a>
