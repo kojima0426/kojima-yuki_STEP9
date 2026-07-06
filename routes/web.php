@@ -38,6 +38,9 @@ Route::post('/contact', [ContactController::class, 'sendForm'])->name('contact.s
 
 Route::get('/products', [ProductController::class, 'index']) ->name('products.index');
 
+// Serve product images via controller when static access is blocked
+Route::get('/products/image/{encoded}', [ProductController::class, 'image'])->name('products.image');
+
 Route::get('/products/{product}/purchase', [ProductController::class, 'purchase'])
     ->name('products.purchase');
 
@@ -74,3 +77,7 @@ Route::post('/products', [ProductController::class, 'store'])
 Route::delete('/mypage/products/{product}', [ProductController::class, 'destroy'])->name('mypage.products.destroy');
 //出品商品編集更新
 Route::put('/mypage/products/{product}', [ProductController::class, 'update'])->name('mypage.products.update');
+
+//一覧画面　検索機能
+Route::get('/search', [ProductController::class, 'search'])
+->name('search');

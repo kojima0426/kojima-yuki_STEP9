@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
   <h2 style="font-size: 30px; "class="mb-1">出品商品編集</h2>
- <form action="{{route('mypage.products.update', ) }}" method="POST" enctype="multipart/form-data">
+ <form action="{{route('mypage.products.update',$product->id ) }}" method="POST" enctype="multipart/form-data">
   @method('PUT')
     @csrf
 
@@ -29,7 +29,24 @@
 
     <div class="form-group">
       <label for="img_path">商品画像</label>
-      <img src="{{ asset($product->img_path) }}" width="100">
+      @php
+          $imagePath = $product->img_path;
+          $imageUrl = null;
+              if (!empty($imagePath)) {
+                if (str_starts_with($imagePath, 'http')) {
+                  $imageUrl = $imagePath;
+                } elseif (file_exists(public_path(ltrim($imagePath, '/')))) {
+                  $imageUrl = asset(ltrim($imagePath, '/'));
+                } else {
+                  $imageUrl = route('products.image', base64_encode($imagePath));
+                }
+              }
+      @endphp
+      @if ($imageUrl)
+          <img src="{{ $imageUrl }}" width="100" alt="{{ $product->product_name }}">
+      @else
+          <span class="text-muted">画像なし</span>
+      @endif
       <input type="file" name="img_path" id="img_path" class="form-control">
     </div>
 

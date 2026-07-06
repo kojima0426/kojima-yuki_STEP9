@@ -42,7 +42,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
-
-        return redirect('/');
+        // ログアウト後はログイン画面へ遷移
+        return redirect()->route('login');
     }
 }

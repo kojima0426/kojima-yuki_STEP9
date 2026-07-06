@@ -6,7 +6,26 @@
 
     <p style="font-size: 20px;">商品名：{{ $product->product_name }}</p>
     <p style="font-size: 20px;">説明：{{ $product->description }}</p>
-    <p>画像：<img src="{{ asset($product->img_path) }}" width="100"></p>
+    <p>画像：
+        @php
+            $imagePath = $product->img_path;
+            $imageUrl = null;
+            if (!empty($imagePath)) {
+                if (str_starts_with($imagePath, 'http')) {
+                    $imageUrl = $imagePath;
+                } elseif (file_exists(public_path(ltrim($imagePath, '/')))) {
+                    $imageUrl = asset(ltrim($imagePath, '/'));
+                } else {
+                    $imageUrl = route('products.image', base64_encode($imagePath));
+                }
+            }
+        @endphp
+        @if ($imageUrl)
+            <img src="{{ $imageUrl }}" width="100" alt="{{ $product->product_name }}">
+        @else
+            <span class="text-muted">画像なし</span>
+        @endif
+    </p>
     <p>金額：{{ $product->price }}</p>
   </div>
     <div class="d-flex gap-2">

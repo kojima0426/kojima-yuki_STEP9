@@ -22,6 +22,11 @@ class Product extends Model
         return $this->hasMany(Like::class);
     }
 
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
     public function likedBy(User $user)
     {
     return $this->likes()

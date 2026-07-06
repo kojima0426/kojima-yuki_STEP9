@@ -51,7 +51,26 @@
             <td>{{ $product->id }}</td>
             <td>{{ $product->product_name }}</td>
             <td>{{ $product->description }}</td>
-            <td> <img src="{{ asset($product->img_path) }}" width="80"></td>
+            <td>
+                @php
+                    $imagePath = $product->img_path;
+                    $imageUrl = null;
+                    if (!empty($imagePath)) {
+                            if (str_starts_with($imagePath, 'http')) {
+                                $imageUrl = $imagePath;
+                            } elseif (file_exists(public_path(ltrim($imagePath, '/')))) {
+                                $imageUrl = asset(ltrim($imagePath, '/'));
+                            } else {
+                                $imageUrl = route('products.image', base64_encode($imagePath));
+                            }
+                        }
+                @endphp
+                @if ($imageUrl)
+                    <img src="{{ $imageUrl }}" width="80" alt="{{ $product->product_name }}">
+                @else
+                    <span class="text-muted">画像なし</span>
+                @endif
+            </td>
             <td>{{ $product->price }}</td>
             <td> <a href="{{ route('mypage.products.show', $product->id) }}" class="btn btn-success btn-sm">詳細</a></td>
         </tr>

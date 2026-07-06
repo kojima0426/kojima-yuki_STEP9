@@ -10,7 +10,8 @@ class ProductController extends Controller
 {
     public function index()
 {
-    $products = Product::all();
+   // 自分が登録した商品を除外して商品一覧を取得
+ $products = Product::where('user_id', '!=', auth()->id())->get();
 
     return view('products.index', compact('products'));
 }
@@ -70,6 +71,9 @@ public function show($id)
         'img_path' => 'required|image',
     ]);
 
+        // 商品画像を保存
+        $imgPath = $request->file('img_path')->store('products', 'public');
+
     Product::create([
         'user_id' => auth()->id(),
         'company_id' => auth()->user()->company_id,
@@ -77,11 +81,11 @@ public function show($id)
         'price' => $request->price,
         'description' => $request->description,
         'stock' => $request->stock,
-        'img_path' => $request->img_path,
+        'img_path' => $imgPath,
     ]);
 
     // 商品一覧画面へ戻る
-    return redirect()->route('products.index');
+    return redirect()->route('mypage');
     }
 
     // 出品商品詳細画面を表示
@@ -114,18 +118,65 @@ public function show($id)
         'img_path' => 'image',
         ]);
 
-
-        $product->update([
-        'product_name' => $request->product_name,
-        'price' => $request->price,
-        'description' => $request->description,
-        'stock' => $request->stock,
-        ]);
+        $data = [
+            'product_name' => $request->product_name,
+            'price' => $request->price,
+            'description' => $request->description,
+            'stock' => $request->stock,
+        ];
 
         if ($request->hasFile('img_path')) {
-            $path = $request->file('img_path')->store('products', 'public');
+            $data['img_path'] = $request->file('img_path')->store('products', 'public');
         }
+
+        $product->update($data);
+
          return redirect()->route('mypage');
     }
+
+    // Serve product images through Laravel when the web server blocks direct access
+    public function image($encodedPath)
+    {
+        $path = base64_decode($encodedPath);
+        $full = storage_path('app/public/' . ltrim($path, '/'));
+
+        if (!file_exists($full)) {
+            abort(404);
+        }
+
+        return response()->file($full);
+    }
+
+    //　検索機能
+    public function search(Request $request)
+    {
+        $query=Product::query();
+        //　商品名の入力欄に入力された値を変数に代入
+        $nameSearch=$request->input('product_name');
+
+        // 最低価格の入力欄に入力された値を変数に代入
+        $minPrice = $request->input('min_price');
+        // 最高価格の入力欄に入力された値を変数に代入
+        $maxPrice = $request->input('max_price');
+
+         //検索する商品名が入力された場合
+        if($request->filled('product_name')) {
+         $query->where('product_name','like','%'. $nameSearch.'%');
+        }
+
+        //検索する最低価格が入力された場合
+        if($request->filled('min_price')) {
+         $query->where('price', '>=', $minPrice);
+        }
+        //検索する最高価格が入力された場合
+        if($request->filled('max_price')) {
+         $query->where('price', '<=', $maxPrice);
+        }
+
+        $products= $query->get();
+        return view('products.index',compact('products'));
+    }
+
+
 
 }

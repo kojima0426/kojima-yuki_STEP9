@@ -22,8 +22,12 @@
                  <span>ログインユーザー：{{ Auth::user()->name }}</span>
                 @endauth</span>
 
-                 <button type="submit" class="btn btn-danger btn-sm">ログアウト</button>
+                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
 
+                <a type="submit" class="btn btn-danger btn-sm" href="{{ route('logout') }}"onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                 ログアウト</a>
             </nav>
         </div>
     </header>

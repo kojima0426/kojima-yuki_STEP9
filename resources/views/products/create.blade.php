@@ -33,10 +33,10 @@
       <input type="file" name="img_path" id="img_path" class="form-control">
     </div>
 
-    <a href="{{ route('mypage') }}" class="btn btn-secondary">
+    <a href="{{ route('mypage') }}" class="btn btn-secondary mt-3">
     戻る
   </a>
-    <button class="btn btn-primary">登録</button>
+    <button class="btn btn-primary mt-3">登録</button>
 
 
   </form>
