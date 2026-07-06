@@ -2,10 +2,10 @@
 
 @section('content')
 <div class="container">
-    <h2 >マイページ</h2>
+    <h2 style="font-size: 30px;" class="mb-5">マイページ</h2>
     <a href="{{ route('mypage.users.edit') }}" class="btn btn-primary btn-sm">アカウント編集</a>
 
-    <div class="row">
+    <div class="row mt-1">
         <div class="col">
             <p>ユーザー名：{{ Auth::user()->name }}</p>
         </div>
@@ -25,7 +25,7 @@
         </div>
     </div>
 
-   <div class="row align-items-center mb-3">
+   <div class="row align-items-center mb-1 mt-5">
         <div class="col fw-bold">
         <h2>＜出品商品＞</h2>
         </div>
@@ -77,7 +77,7 @@
     @endforeach
     </table>
 
-    <h2 class="fw-bold"><購入した商品></h2>
+    <h2 class="fw-bold mt-5"><購入した商品></h2>
     <table class="table table-hover align-middle">
     <tr>
         <th>商品名</th>

@@ -10,8 +10,10 @@ class ProductController extends Controller
 {
     public function index()
 {
-   // 自分が登録した商品を除外して商品一覧を取得
- $products = Product::where('user_id', '!=', auth()->id())->get();
+ // 自分以外の商品を商品番号の昇順で取得
+ $products = Product::where('user_id', '!=', auth()->id())
+    ->orderBy('id', 'asc')
+    ->get();
 
     return view('products.index', compact('products'));
 }

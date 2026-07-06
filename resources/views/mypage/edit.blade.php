@@ -27,7 +27,7 @@
       <input type="text" name="stock" id="stock" class="form-control" value="{{ $product->stock }}">
     </div>
 
-    <div class="form-group">
+    <div class="form-group mt-3">
       <label for="img_path">商品画像</label>
       @php
           $imagePath = $product->img_path;
@@ -47,7 +47,7 @@
       @else
           <span class="text-muted">画像なし</span>
       @endif
-      <input type="file" name="img_path" id="img_path" class="form-control">
+      <input type="file" name="img_path" id="img_path" class="form-control mt-3">
     </div>
 
     <a href="{{ route('mypage.products.show', $product) }}" class="btn btn-secondary mt-3">戻る</a>

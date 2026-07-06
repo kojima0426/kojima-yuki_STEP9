@@ -7,11 +7,13 @@
         {{ session('error') }}
     </div>
   @endif
-    <h1 style="font-size: 80px;" class="mb-5" >購入画面</h1>
+    <h1 style="font-size: 50px;" class="mb-5" >購入画面</h1>
 
     <p style="font-size: 20px;">商品名：{{ $product->product_name }}</p>
     <p style="font-size: 20px;">説明：{{ $product->description }}</p>
-    <p>
+
+    <div class="d-flex align-items-center">
+
         @php
             $imagePath = $product->img_path;
             $imageUrl = null;
@@ -26,11 +28,12 @@
             }
         @endphp
         @if ($imageUrl)
-            <img src="{{ $imageUrl }}" width="100" alt="{{ $product->product_name }}">
+            <img src="{{ $imageUrl }}" width="1000" alt="{{ $product->product_name }}">
         @else
             <span class="text-muted">画像なし</span>
         @endif
-    </p>
+
+    </div>
     <form action="{{ route('products.purchase.store', $product) }}" method="POST">
     @csrf
 
@@ -44,12 +47,15 @@
         >
     </div>
 
-    <p>金額：{{ $product->price }}</p>
-    <p>残り：{{ $product->stock }}</p>
-    <p>会社ID：{{ $product->company_id }}</p>
+    <p style="font-size: 20px;">金額：{{ $product->price }}</p>
+    <p style="font-size: 20px;">残り：{{ $product->stock }}</p>
+    <p style="font-size: 20px;">会社名：{{ $product->company->company_name}}</p>
 
+    <div class="d-flex gap-2 mt-3">
     <button type="submit" class="btn btn-primary">購入する</button>
+
+    <a href="{{ route('products.show', $product) }}" class="btn btn-secondary">戻る</a>
+</div>
 </form>
-  <a href="{{ route('products.show', $product) }}" class="btn btn-secondary">戻る</a>
   <script src="{{ asset('js/like.js') }}"></script>
 @endsection

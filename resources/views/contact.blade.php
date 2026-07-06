@@ -8,20 +8,20 @@
     @csrf
 
     <div class="mt-3">
-      <label for="name">名前</label>
+      <label for="name" class="ml-2">  名前</label>
       <input type="text" name="name" id="name" class="form-control">
     </div>
 
-    <div> <label for="email">メールアドレス</label>
+    <div> <label for="email" class="ml-2">  メールアドレス</label>
       <input type="text" name="email" id="email" class="form-control">
     </div>
 
     <div>
-      <label for="message" >お問い合わせ内容</label>
+      <label for="message" class="ml-2">  お問い合わせ内容</label>
       <textarea name="message" id="message" class="form-control"></textarea>
     </div>
 
-    <button type="submit" class="btn btn-primary btn-sm mt-3">送信</button>
+    <button type="submit" class="btn btn-primary btn-sm mt-3 ml-2">送信</button>
     <a href="{{ route('products.index') }}" class="btn btn-secondary btn-sm mt-3"> 戻る</a>
 </div>
 @endsection

@@ -11,7 +11,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <header class="border-bottom py-3 mb-4">
+
+    <header class="py-3 mb-4" style="border-top: 3px solid #b9e3ea;">
         <div class="container d-flex justify-content-between align-items-center">
             <h2>Cytech EC</h2>
 

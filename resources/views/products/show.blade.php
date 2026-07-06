@@ -2,13 +2,16 @@
 
 @section('content')
 <div class="container">
-    <h1 style="font-size: 80px;" class="mb-5" >商品詳細</h1>
+    <h1 style="font-size: 50px;" class="mb-5" >商品詳細</h1>
 
     <p style="font-size: 20px;">商品名：{{ $product->product_name }}</p>
     <p style="font-size: 20px;">説明：{{ $product->description }}</p>
-    <p>画像：
-        @php
-            $imagePath = $product->img_path;
+
+    <div class="d-flex align-items-center">
+    <p class="mb-0 me-3" style="font-size: 20px;">画像：</p>
+
+    @php
+       $imagePath = $product->img_path;
             $imageUrl = null;
             if (!empty($imagePath)) {
                 if (str_starts_with($imagePath, 'http')) {
@@ -19,15 +22,16 @@
                     $imageUrl = route('products.image', base64_encode($imagePath));
                 }
             }
-        @endphp
-        @if ($imageUrl)
-            <img src="{{ $imageUrl }}" width="100" alt="{{ $product->product_name }}">
-        @else
-            <span class="text-muted">画像なし</span>
-        @endif
-    </p>
-    <p>金額：{{ $product->price }}</p>
-    <p>会社名：{{ $product->company->company_name}}</p>
+    @endphp
+
+    @if ($imageUrl)
+        <img src="{{ $imageUrl }}" width="1000" alt="{{ $product->product_name }}">
+    @else
+        <span class="text-muted">画像なし</span>
+    @endif
+    </div>
+    <p style="font-size: 20px;">金額：{{ $product->price }}</p>
+    <p style="font-size: 20px;">会社名：{{ $product->company->company_name}}</p>
 
 
     <div class="mb-3">

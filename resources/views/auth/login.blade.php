@@ -1,6 +1,7 @@
 <x-guest-layout>
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
+    <!-- 新規登録画面へ移動 -->
 
     <form method="POST" action="{{ route('login') }}">
         @csrf
@@ -32,16 +33,26 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+        <!-- 新規登録とログイン関連を左右に配置 -->
+    <div class="flex items-center justify-between mt-4">
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
+    <a href="{{ route('register') }}" class="underline text-sm text-gray-600">
+        register
+    </a>
+
+    <div class="flex items-center">
+        @if (Route::has('password.request'))
+            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                href="{{ route('password.request') }}">
+                {{ __('Forgot your password?') }}
+            </a>
+        @endif
+
+        <x-primary-button class="ms-3">
+            {{ __('Log in') }}
+        </x-primary-button>
+    </div>
+
+    </div>
     </form>
 </x-guest-layout>

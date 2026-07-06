@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Models\Like;
+// SanctumのAPIトークン機能を使う
+use Laravel\Sanctum\HasApiTokens;
 
     #[Fillable([
     'name',
@@ -22,8 +24,8 @@ use App\Models\Like;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    // APIトークン機能をUserモデルで使用する
+    use HasFactory, Notifiable, HasApiTokens;
 
     /**
      * Get the attributes that should be cast.
