@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Sale;
+use App\Http\Requests\ProfileUpdateRequest;
 
 class MyPageController extends Controller
 {
@@ -32,14 +33,8 @@ class MyPageController extends Controller
     }
 
      //アカウント情報を更新
-    public function update(Request $request)
+    public function update(ProfileUpdateRequest $request)
     {
-        $request->validate([
-        'name'=> 'required',
-        'email' => 'required|email',
-        'name_kanji'=> 'required',
-        'name_kana'=> 'required',
-        ]);
 
         $user = auth()->user();
 
