@@ -43,7 +43,6 @@ class RegisteredUserController extends Controller
         'name_kana' => $request->name_kana,
         'email' => $request->email,
         'password' => Hash::make($request->password),
-        'company_id' => 99,
     ]);
         event(new Registered($user));
         Auth::login($user);
