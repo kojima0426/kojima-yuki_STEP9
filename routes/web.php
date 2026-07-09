@@ -12,7 +12,10 @@ Route::get('/', [ProductController::class, 'index']);
 //マイページを表示
 Route::get('/mypage',[MyPageController::class, 'index'])->middleware('auth')->name('mypage');
 
-Route::get('/products/create', [ProductController::class, 'create']) ->name('products.create');
+// 商品登録画面を開く
+Route::get('/products/create', [ProductController::class, 'create'])
+    ->name('products.create');
+
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 
 // 出品商品詳細画面を表示
@@ -64,10 +67,6 @@ Route::delete('/products/{product}/like', [LikeController::class, 'unlikeProduct
     ->name('products.unlike');
 
 require __DIR__.'/auth.php';
-
-// 商品登録画面を開く
-Route::get('/products/create', [ProductController::class, 'create'])
-    ->name('products.create');
 
 // 商品を登録
 Route::post('/products', [ProductController::class, 'store'])

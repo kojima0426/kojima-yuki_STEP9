@@ -11,7 +11,6 @@ class Sale extends Model
         'product_id',
         'user_id',
         'quantity',
-        'total_price',
     ];
 
     // 購入履歴に紐づく商品を取得

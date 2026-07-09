@@ -9,7 +9,7 @@
     </div>
 @endif
 
-<form action="{{ route('search')}}" method='get' class='my-3'>
+<form action="{{ route('search')}}" method='get' class='my-3 id="search-form"'>
     <div class='row align-items-center justify-content-end'>
         <div class='col-3'>
             <input type='text' name='product_name' class='form-control' placeholder='商品名で検索' value="{{ request('product_name') }}">
@@ -79,5 +79,6 @@
     </tr>
    @endforelse
 </table>
+
 
 @endsection

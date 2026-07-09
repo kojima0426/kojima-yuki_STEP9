@@ -5,6 +5,16 @@
 <div class="container">
   <h2 style="font-size: 30px;" class="mb-4">商品登録</h2>
 
+   @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+  @endif
+
  <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
 

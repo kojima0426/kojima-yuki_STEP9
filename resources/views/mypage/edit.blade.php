@@ -3,6 +3,15 @@
 @section('content')
 <div class="container">
   <h2 style="font-size: 30px; "class="mb-1">出品商品編集</h2>
+  @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+  @endif
  <form action="{{route('mypage.products.update',$product->id ) }}" method="POST" enctype="multipart/form-data">
   @method('PUT')
     @csrf

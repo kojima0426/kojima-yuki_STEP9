@@ -3,6 +3,15 @@
 @section('content')
 <div class="container mt-5" style="max-width: 800px;">
     <h2 style="font-size: 50px;" class="mb-5">お問い合わせフォーム</h2>
+    @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
       <form action="{{ route('contact.send') }}" method="POST">
     @csrf

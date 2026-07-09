@@ -71,7 +71,18 @@ public function show($id)
         'description' => 'required|max:255',
         'stock' => 'required|integer',
         'img_path' => 'required|image',
-    ]);
+        ],
+        [
+        'product_name.required' => '商品名は必須です。',
+        'price.required' => '価格は必須です。',
+        'price.integer' => '価格は数字で入力してください。',
+        'description.required' => '商品説明は必須です。',
+        'description.max' => '商品説明は255文字以内で入力してください。',
+        'stock.required' => '在庫数は必須です。',
+        'stock.integer' => '在庫数は数字で入力してください。',
+        'img_path.required' => '商品画像は必須です。',
+        'img_path.image' => '画像ファイルを選択してください。',
+        ]);
 
         // 商品画像を保存
         $imgPath = $request->file('img_path')->store('products', 'public');
@@ -118,6 +129,16 @@ public function show($id)
         'description' => 'required|max:255',
         'stock' => 'required|integer',
         'img_path' => 'image',
+        ],
+        [
+        'product_name.required' => '商品名は必須です。',
+        'price.required' => '価格は必須です。',
+        'price.integer' => '価格は数字で入力してください。',
+        'description.required' => '商品説明は必須です。',
+        'description.max' => '商品説明は255文字以内で入力してください。',
+        'stock.required' => '在庫数は必須です。',
+        'stock.integer' => '在庫数は数字で入力してください。',
+        'img_path.image' => '画像ファイルを選択してください。',
         ]);
 
         $data = [
@@ -133,7 +154,7 @@ public function show($id)
 
         $product->update($data);
 
-         return redirect()->route('mypage');
+         return redirect()->route('mypage.products.show', $product);
     }
 
     // Serve product images through Laravel when the web server blocks direct access
@@ -153,6 +174,7 @@ public function show($id)
     public function search(Request $request)
     {
         $query=Product::query();
+        $query->where('user_id', '!=', auth()->id());
         //　商品名の入力欄に入力された値を変数に代入
         $nameSearch=$request->input('product_name');
 
@@ -176,7 +198,7 @@ public function show($id)
         }
 
         $products= $query->get();
-        return view('products.index',compact('products'));
+        return response()->json($products);;
     }
 
 
