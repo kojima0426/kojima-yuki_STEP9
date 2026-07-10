@@ -50,7 +50,6 @@ public function show($id)
         'product_id' => $product->id,
         'user_id' => auth()->id(),
         'quantity' => $quantity,
-        'total_price' => $product->price * $quantity,
     ]);
 
     return redirect()->route('products.index');
@@ -71,7 +70,18 @@ public function show($id)
         'description' => 'required|max:255',
         'stock' => 'required|integer',
         'img_path' => 'required|image',
-    ]);
+        ],
+        [
+        'product_name.required' => '商品名は必須です。',
+        'price.required' => '価格は必須です。',
+        'price.integer' => '価格は数字で入力してください。',
+        'description.required' => '商品説明は必須です。',
+        'description.max' => '商品説明は255文字以内で入力してください。',
+        'stock.required' => '在庫数は必須です。',
+        'stock.integer' => '在庫数は数字で入力してください。',
+        'img_path.required' => '商品画像は必須です。',
+        'img_path.image' => '画像ファイルを選択してください。',
+        ]);
 
         // 商品画像を保存
         $imgPath = $request->file('img_path')->store('products', 'public');
@@ -118,6 +128,16 @@ public function show($id)
         'description' => 'required|max:255',
         'stock' => 'required|integer',
         'img_path' => 'image',
+        ],
+        [
+        'product_name.required' => '商品名は必須です。',
+        'price.required' => '価格は必須です。',
+        'price.integer' => '価格は数字で入力してください。',
+        'description.required' => '商品説明は必須です。',
+        'description.max' => '商品説明は255文字以内で入力してください。',
+        'stock.required' => '在庫数は必須です。',
+        'stock.integer' => '在庫数は数字で入力してください。',
+        'img_path.image' => '画像ファイルを選択してください。',
         ]);
 
         $data = [
@@ -133,7 +153,7 @@ public function show($id)
 
         $product->update($data);
 
-         return redirect()->route('mypage');
+         return redirect()->route('mypage.products.show', $product);
     }
 
     // Serve product images through Laravel when the web server blocks direct access
@@ -152,32 +172,43 @@ public function show($id)
     //　検索機能
     public function search(Request $request)
     {
-        $query=Product::query();
-        //　商品名の入力欄に入力された値を変数に代入
-        $nameSearch=$request->input('product_name');
+    // 自分以外が登録した商品を検索対象にする
+    $query = Product::query()->where('user_id', '!=', auth()->id());
 
-        // 最低価格の入力欄に入力された値を変数に代入
-        $minPrice = $request->input('min_price');
-        // 最高価格の入力欄に入力された値を変数に代入
-        $maxPrice = $request->input('max_price');
-
-         //検索する商品名が入力された場合
-        if($request->filled('product_name')) {
-         $query->where('product_name','like','%'. $nameSearch.'%');
-        }
-
-        //検索する最低価格が入力された場合
-        if($request->filled('min_price')) {
-         $query->where('price', '>=', $minPrice);
-        }
-        //検索する最高価格が入力された場合
-        if($request->filled('max_price')) {
-         $query->where('price', '<=', $maxPrice);
-        }
-
-        $products= $query->get();
-        return view('products.index',compact('products'));
+    // 商品名が入力されている場合、入力された商品名を含む商品を検索条件に追加
+    if ($request->filled('product_name')) {
+        $query->where('product_name', 'like', '%' . $request->input('product_name') . '%');
     }
+
+    // 最低価格が入力されている場合、入力された最低価格以上の商品を検索条件に追加
+    if ($request->filled('min_price')) {
+        $query->where('price', '>=', $request->input('min_price'));
+    }
+
+    // 最高価格が入力されている場合、// 入力された最高価格以下の商品を検索条件に追加
+    if ($request->filled('max_price')) {
+        $query->where('price', '<=', $request->input('max_price'));
+    }
+    // 検索条件に一致する商品をIDの昇順で取得
+    $products = $query->orderBy('id', 'asc')->get();
+    $data = $products->map(function ($p) {
+        // 商品1件分のデータを作成
+        return [
+            'id' => $p->id,
+            'product_name' => $p->product_name,
+            'description' => $p->description,
+            'price' => $p->price,
+            'image_url' => $p->img_path
+                ? (str_starts_with($p->img_path, 'images/')
+                ? asset($p->img_path)
+                : asset('storage/' . $p->img_path))
+                : null,
+            'detail_url' => route('products.show', $p->id),
+        ];
+    });
+    return response()->json($data);
+    }
+
 
 
 

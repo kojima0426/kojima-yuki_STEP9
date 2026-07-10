@@ -31,7 +31,7 @@
     @endif
     </div>
     <p style="font-size: 20px;">金額：{{ $product->price }}</p>
-    <p style="font-size: 20px;">会社名：{{ $product->company->company_name}}</p>
+    <p style="font-size: 20px;">会社名：{{ $product->company?->company_name}}</p>
 
 
     <div class="mb-3">
