@@ -11,7 +11,6 @@ use App\Models\Like;
 // SanctumのAPIトークン機能を使う
 use Laravel\Sanctum\HasApiTokens;
 
-#[Hidden(['password', 'remember_token'])]
 
 class User extends Authenticatable
 {
